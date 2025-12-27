@@ -1,103 +1,106 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inventario Restaurante</title>
-<link rel="stylesheet" href="Codigo2.css">
-  <link rel="shortcut icon" type="image/x-ico" href="img/logo.jpg">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inventario Restaurante - Demo</title>
+    <link rel="stylesheet" href="Codigo2.css">
 </head>
 <body>
+    <!-- LOGIN -->
+    <div class="login-screen login-background">
+        <div class="login-box">
+            <h1>Inventario Restaurante</h1>
+            <select id="user-role">
+                <option value="">Seleccione un usuario</option>
+                <option value="superadmin">Superadmin</option>
+                <option value="admin">Administrador</option>
+                <option value="gerente">Gerente</option>
+                <option value="empleado">Empleado</option>
+                <option value="invitado">Invitado</option>
+            </select>
+            <input id="pin" type="password" placeholder="PIN (ej: 1234)" />
+            <div class="login-actions">
+                <button id="login-btn">Ingresar</button>
+            </div>
+            <p id="error-msg" class="hidden">PIN incorrecto</p>
+        </div>
+    </div>
 
-  <!-- Pantalla de inicio de sesión -->
-  <div class="login-screen login-background">
-    <h1>Bienvenido</h1>
-    <select id="user-role">
-      <option value="">Seleccione un usuario</option>
-      <option value="admin">Administrador</option>
-      <option value="gerente">Gerente</option>
-      <option value="empleado">Empleado</option>
-      <option value="invitado">Invitado</option>
-    </select>
-    <input type="password" id="pin" placeholder="Ingrese su PIN" />
-    <button onclick="login()">Ingresar</button>
-    <p id="error-msg" class="hidden">PIN incorrecto</p>
-  </div>
+    <!-- MAIN -->
+    <div id="main-screen" class="hidden">
+        <aside class="sidebar">
+            <section>
+                <h3 class="collapser" data-menu="menu-principal">PRINCIPAL</h3>
+                <ul id="menu-principal" class="menu hidden">
+                    <li data-action="Ventas">Ventas</li>
+                    <li data-action="Movimientos de caja">Movimientos de caja</li>
+                    <li data-action="Cierre de caja">Cierre de caja</li>
+                    <li data-action="Facturación">Facturación</li>
+                    <li data-action="Reportes">Reportes</li>
+                </ul>
+            </section>
+            <section>
+                <h3 class="collapser" data-menu="menu-admin">ADMINISTRACIÓN</h3>
+                <ul id="menu-admin" class="menu hidden">
+                    <li data-action="Clientes">Clientes</li>
+                    <li data-action="Inventario">Inventario</li>
+                    <li data-action="Usuarios">Usuarios</li>
+                    <li data-action="Mantenimiento">Mantenimiento</li>
+                </ul>
+            </section>
+            <section>
+                <h3 class="collapser" data-menu="menu-sistema">SISTEMA</h3>
+                <ul id="menu-sistema" class="menu hidden">
+                    <li data-action="Configuración">Configuración</li>
+                    <li data-action="Impresora">Impresora</li>
+                    <li data-action="Salir">Salir</li>
+                </ul>
+            </section>
+            <div class="sidebar-footer">
+                <small>Usuario: <span id="user-label">-</span></small>
+            </div>
+        </aside>
 
-  <!-- Pantalla principal -->
-  <div id="main-screen" class="main-screen hidden">
-    <aside class="sidebar">
-      <section>
-        <h3>PRINCIPAL</h3>
-        <ul>
-          <li>Ventas</li>
-          <li>Editar ventas</li>
-          <li>Clientes</li>
-          <li>Movimientos de caja</li>
-          <li>Cierre de caja</li>
-          <li>Facturación</li>
-        </ul>
-      </section>
-      <section>
-        <h3>ADMINISTRACIÓN</h3>
-        <ul>
-          <li>Clientes</li>
-          <li>Inventario</li>
-          <li>Ventas</li>
-          <li>Mantenimiento</li>
-        </ul>
-      </section>
-      <section>
-        <h3>SISTEMA</h3>
-        <ul>
-          <li>Cambiar clave</li>
-          <li>Configuración</li>
-          <li>Impresora</li>
-          <li>Salir</li>
-        </ul>
-      </section>
-    </aside>
+        <main class="main-area">
+            <div id="panel-contenido" class="panel">
+                <h2>Bienvenido</h2>
+                <p>Seleccione una opción del menú. Para trabajar con mesas, abra <strong>Ventas</strong>.</p>
+            </div>
+        </main>
+    </div>
 
-    <main class="main-area">
-      <div class="salones">
-        <button>Salón 1</button>
-        <button>Salón 2</button>
-      </div>
-      <div class="mesas">
-        <div class="mesa">Mesa 1</div>
-        <div class="mesa">Mesa 2</div>
-        <div class="mesa">Mesa 3</div>
-        <div class="mesa">Mesa 4</div>
-        <div class="mesa">Mesa 5</div>
-        <div class="mesa">Mesa 6</div>
-        <div class="mesa">Mesa 7</div>
-        <div class="mesa">Mesa 8</div>
-        <div class="mesa">Mesa 9</div>
-      </div>
-    </main>
-  </div>
+    <!-- Modal pedido -->
+    <div id="modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-content">
+            <h3 id="modal-title">Mesa X</h3>
+            <div class="modal-section">
+                <label>Clientes (personas)</label>
+                <input id="m-clientes" type="number" min="1" />
+            </div>
+             <div class="modal-section" id="modal-products"></div>
 
-  <script>
-    const pins = {
-      admin: "1234",
-      gerente: "1234",
-      empleado: "1234",
-      invitado: "1234"
-    };
+            <div class="modal-actions">
+                <button id="save-order">Guardar Pedido</button>
+                <button id="delete-order" class="danger">Borrar Pedido</button>
+                <button id="close-modal">Cerrar</button>
+                <button id="btnCobrarMesa" class="btn btn-success">Cobrar</button>
+            </div>
+        </div>
+    </div>
 
-    function login() {
-      const role = document.getElementById("user-role").value;
-      const pin = document.getElementById("pin").value;
-      const errorMsg = document.getElementById("error-msg");
+    <!-- Modal permisos -->
+    <div id="modal-permisos" class="modal hidden" aria-hidden="true">
+        <div class="modal-content">
+            <h3>Editar permisos</h3>
+            <div id="permisos-list"></div>
+            <div class="modal-actions">
+                <button id="save-permissions">Guardar</button>
+                <button onclick="closePermisosModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
 
-      if (pins[role] === pin) {
-        document.querySelector(".login-screen").classList.add("hidden");
-        document.getElementById("main-screen").classList.remove("hidden");
-      } else {
-        errorMsg.classList.remove("hidden");
-      }
-    }
-  </script>
-
+    <script src="script.js"></script>
 </body>
 </html>
